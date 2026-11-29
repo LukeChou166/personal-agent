@@ -1,0 +1,8 @@
+{
+  "job_name": "beijing-job-match-oracle",
+  "tasks": [
+    {
+      "path": "tasks/beijing-job-match"
+    }
+  ]
+}

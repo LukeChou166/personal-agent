@@ -1,0 +1,33 @@
+# 评测本项目 claude-code 的示例任务：公务员岗位匹配查询（联网检索）。
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "claude-code/beijing-job-match"
+description = "根据考生条件（出生日期/户籍/专业/工作经验等）联网检索可报考的北京公务员岗位，输出 CSV。"
+authors = [{ name = "claude-code-evals" }]
+keywords = ["claude-code", "gongwuyuan", "job-match", "web-search"]
+
+[metadata]
+difficulty = "intermediate"
+category = "information-retrieval"
+
+[verifier]
+timeout_sec = 60.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+# public 网络：claude-code 需要联网检索 + 调用模型 API。
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

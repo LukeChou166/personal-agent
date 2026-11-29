@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "social-media-skill-finder": {
+      "source": "UnderleveledBuilder/awesome-social-media-skills",
+      "commit": "206424bd15d5e5e645ece5110076097533ecec78",
+      "sourceType": "github",
+      "skillPath": "skills/social-media-skill-finder/SKILL.md",
+      "computedHash": "01d4ad6b1615e59e2c839d923277849a6dbd9bbc2dd7a15873d10ac4de1cc256"
+    }
+  }
+}

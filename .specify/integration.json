@@ -1,0 +1,13 @@
+{
+  "version": "1.2.6",
+  "integration_state_schema": 1,
+  "installed_integrations": ["codebuddy"],
+  "integration_settings": {
+    "codebuddy": {
+      "script": "py",
+      "invoke_separator": "."
+    }
+  },
+  "integration": "codebuddy",
+  "default_integration": "codebuddy"
+}

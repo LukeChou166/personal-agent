@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tests/test_outputs.py", line 133, in <module>
+    check()
+    ~~~~~^^
+  File "/tests/test_outputs.py", line 111, in check
+    ids = read_job_ids(csv_path)
+  File "/tests/test_outputs.py", line 81, in read_job_ids
+    raise AssertionError(f"未找到输出 CSV：{path}")
+AssertionError: 未找到输出 CSV：/app/beijing_20261124.csv

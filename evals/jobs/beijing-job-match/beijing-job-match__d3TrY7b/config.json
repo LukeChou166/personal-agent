@@ -1,0 +1,14 @@
+{
+  "task": {
+    "path": "tasks/beijing-job-match"
+  },
+  "trial_name": "beijing-job-match__d3TrY7b",
+  "trials_dir": "jobs/beijing-job-match",
+  "agent": {
+    "name": "claude_code_agent:ClaudeCodeSelfHostAgent",
+    "kwargs": {
+      "dist_dir": "/Users/zhouli/Documents/work_space/claude-code/evals/dist"
+    }
+  },
+  "job_id": "aca7b6de-d465-4c39-9be9-9f5adb72bd74"
+}

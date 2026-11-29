@@ -1,0 +1,98 @@
+{
+  "id": "13e06e62-7680-4a23-914b-793c6a0673ba",
+  "task_name": "claude-code/beijing-job-match",
+  "trial_name": "beijing-job-match__d3TrY7b",
+  "trial_uri": "file:///Users/zhouli/Documents/work_space/claude-code/evals/jobs/beijing-job-match/beijing-job-match__d3TrY7b",
+  "task_id": {
+    "path": "tasks/beijing-job-match"
+  },
+  "source": null,
+  "task_checksum": "dfa37488e178d47a62e6193ec8b6403466bf90419b2f1d2911e59fd9fd19d217",
+  "config": {
+    "task": {
+      "path": "tasks/beijing-job-match",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "beijing-job-match__d3TrY7b",
+    "trials_dir": "jobs/beijing-job-match",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "claude_code_agent:ClaudeCodeSelfHostAgent",
+      "import_path": null,
+      "model_name": null,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "dist_dir": "/Users/zhouli/Documents/work_space/claude-code/evals/dist"
+      },
+      "mcp_servers": []
+    },
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "job_id": "aca7b6de-d465-4c39-9be9-9f5adb72bd74"
+  },
+  "agent_info": {
+    "name": "claude-code-selfhost",
+    "version": "unknown",
+    "model_info": null
+  },
+  "agent_result": null,
+  "verifier_result": null,
+  "exception_info": {
+    "exception_type": "RuntimeError",
+    "exception_message": "dist_dir 不存在: /Users/zhouli/Documents/work_space/claude-code/evals/dist",
+    "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/zhouli/Documents/work_space/claude-code/evals/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 350, in run\n    await self._prepare()\n  File \"/Users/zhouli/Documents/work_space/claude-code/evals/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 383, in _prepare\n    await self._setup_agent()\n  File \"/Users/zhouli/Documents/work_space/claude-code/evals/.venv/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1129, in _setup_agent\n    await asyncio.wait_for(\n  File \"/Users/zhouli/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/zhouli/Documents/work_space/claude-code/evals/.venv/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 507, in setup\n    await self.install(environment)\n  File \"/Users/zhouli/Documents/work_space/claude-code/evals/claude_code_agent.py\", line 112, in install\n    raise RuntimeError(f\"dist_dir 不存在: {dist}\")\nRuntimeError: dist_dir 不存在: /Users/zhouli/Documents/work_space/claude-code/evals/dist\n",
+    "occurred_at": "2026-11-24T10:53:28.317691"
+  },
+  "started_at": "2026-11-24T02:53:09.875421Z",
+  "finished_at": "2026-11-24T02:53:41.169989Z",
+  "environment_setup": {
+    "started_at": "2026-11-24T02:53:10.259034Z",
+    "finished_at": "2026-11-24T02:53:27.624300Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-11-24T02:53:27.625230Z",
+    "finished_at": "2026-11-24T02:53:28.308712Z"
+  },
+  "agent_execution": null,
+  "verifier": null,
+  "step_results": null
+}

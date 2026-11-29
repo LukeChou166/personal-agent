@@ -1,0 +1,11 @@
+{
+  "feature": "003-refactor-query-engine",
+  "base": "main",
+  "branch": "spec/lossless-batch-4-summary",
+  "dry_run": false,
+  "commit": "f471ef20",
+  "files": 28,
+  "status": "pr_created",
+  "pr_url": "https://github.com/LukeChou166/personal-agent/pull/5",
+  "diff_url": "https://github.com/LukeChou166/personal-agent/pull/5.diff"
+}
