@@ -4,6 +4,7 @@
  * 只读当前会话目录；跨会话引用一律视为不存在（返回空/未找到）。
  */
 
+import { learningLog } from '../../utils/learningLog.js'
 import type { LosslessStore, MessageRecord, SummaryNode } from './store.js'
 
 export type RetrievalHit = {
@@ -90,6 +91,13 @@ export function grepHistory(
     })
     if (hits.length >= limit) break
   }
+  learningLog('lossless.grep', {
+    hits: hits.length,
+    scanned,
+    limit,
+    role,
+    scoped: Boolean(scope),
+  })
   return { hits, scanned }
 }
 
@@ -107,6 +115,16 @@ export function describeNode(store: LosslessStore, nodeId: string) {
     record =>
       record.seq >= node.span.firstSeq && record.seq <= node.span.lastSeq,
   )
+  const expandableTokens = covered.reduce(
+    (sum, record) => sum + record.tokenEstimate,
+    0,
+  )
+  learningLog('lossless.describe', {
+    nodeId: node.id,
+    depth: node.depth,
+    children: children.length,
+    expandableTokens,
+  })
 
   return {
     node: {
@@ -121,10 +139,7 @@ export function describeNode(store: LosslessStore, nodeId: string) {
       text: node.text,
     },
     children,
-    expandable_tokens: covered.reduce(
-      (sum, record) => sum + record.tokenEstimate,
-      0,
-    ),
+    expandable_tokens: expandableTokens,
   }
 }
 
@@ -173,6 +188,13 @@ export function expandNode(
     )
     tokens += record.tokenEstimate
   }
+
+  learningLog('lossless.expand', {
+    nodeId: input.nodeId,
+    messages: lines.length,
+    tokens,
+    truncated: Boolean(next),
+  })
 
   return {
     text: lines.join('\n\n'),

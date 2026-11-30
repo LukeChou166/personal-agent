@@ -5,6 +5,7 @@
  * 超时与失败都收敛成 `null`，由引擎计入失败次数并决定是否熔断。
  */
 
+import { learningLog } from '../../utils/learningLog.js'
 import { sideQuery } from '../../utils/sideQuery.js'
 
 export type SummarizeInput = { text: string; targetTokens: number }
@@ -24,6 +25,7 @@ export function createSummarizer(options: {
   timeoutMs: number
 }): SummarizeFn {
   return async ({ text, targetTokens }) => {
+    const startedAt = Date.now()
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), options.timeoutMs)
     try {
@@ -41,8 +43,22 @@ export function createSummarizer(options: {
         if (block.type === 'text') parts.push(block.text)
       }
       const summary = parts.join('\n').trim()
+      learningLog('lossless.summary', {
+        ok: Boolean(summary),
+        sourceChars: text.length,
+        summaryChars: summary.length,
+        targetTokens,
+        ms: Date.now() - startedAt,
+      })
       return summary || null
-    } catch {
+    } catch (error) {
+      learningLog('lossless.summary', {
+        ok: false,
+        sourceChars: text.length,
+        targetTokens,
+        ms: Date.now() - startedAt,
+        error,
+      })
       return null
     } finally {
       clearTimeout(timer)

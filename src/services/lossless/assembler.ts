@@ -6,6 +6,7 @@
  */
 
 import type { Message } from '../../types/message.js'
+import { learningLog } from '../../utils/learningLog.js'
 import {
   createCompactBoundaryMessage,
   createUserMessage,
@@ -50,12 +51,20 @@ export function buildLosslessCompaction(input: {
       ]
     : []
 
+  const messagesToKeep = input.messages.slice(-input.freshTailCount)
+  learningLog('lossless.assembled', {
+    trigger: input.trigger,
+    roots: roots.length,
+    summaryChars: summary.length,
+    keptMessages: messagesToKeep.length,
+  })
+
   return {
     boundaryMarker,
     summaryMessages,
     attachments: [],
     hookResults: [],
-    messagesToKeep: input.messages.slice(-input.freshTailCount),
+    messagesToKeep,
     preCompactTokenCount: input.preCompactTokenCount,
   }
 }

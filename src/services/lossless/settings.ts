@@ -8,6 +8,7 @@
 
 import { join } from 'path'
 import { getClaudeConfigHomeDir, isEnvTruthy } from '../../utils/envUtils.js'
+import { learningLog } from '../../utils/learningLog.js'
 import {
   getInitialSettings,
   getSettingsWithSources,
@@ -186,7 +187,17 @@ function buildConfig(): LosslessConfig {
 
 /** 当前进程的生效配置快照（在会话覆盖前一直复用缓存）。 */
 export function getLosslessConfig(): LosslessConfig {
-  cached ??= buildConfig()
+  if (!cached) {
+    cached = buildConfig()
+    // 只在缓存构建时打点，避免每轮重复写日志。
+    learningLog('lossless.config_resolved', {
+      enabled: cached.enabled,
+      source: cached.source,
+      clamped: cached.clamped,
+      freshTail: cached.freshTailCount,
+      threshold: cached.contextThreshold,
+    })
+  }
   return cached
 }
 
@@ -198,6 +209,7 @@ export function isLosslessEnabled(): boolean {
 export function setSessionOverride(enabled: boolean): void {
   sessionOverride = enabled
   cached = undefined
+  learningLog('lossless.session_override', { enabled })
 }
 
 /** 测试辅助：清空缓存，让环境变量与设置的改动被重新读取。 */
