@@ -7,6 +7,7 @@
  */
 
 import { randomUUID } from 'node:crypto'
+import { learningLog } from '../../utils/learningLog.js'
 import type { SummarizeFn } from './summarizer.js'
 import type {
   LosslessStore,
@@ -178,6 +179,13 @@ export function createEngine(deps: {
         .slice(0, tailStartIndex)
         .filter(record => record.seq > coveredThrough)
 
+      learningLog('lossless.engine_start', {
+        coveredThrough,
+        candidates: candidates.length,
+        nodes: nodes.length,
+        freshTail: deps.config.freshTailCount,
+      })
+
       let failures = 0
       const created: SummaryNode[] = []
       for (const plan of planChunks(candidates, deps.config)) {
@@ -186,6 +194,12 @@ export function createEngine(deps: {
         const summary = await callSummary(text, deps.config.leafTargetTokens)
         if (!summary) {
           failures++
+          learningLog('lossless.summary_failed', {
+            phase: 'leaf',
+            firstSeq: plan[0]!.seq,
+            lastSeq: plan[plan.length - 1]!.seq,
+            failures,
+          })
           continue
         }
         const node = makeNode({
@@ -286,6 +300,14 @@ export function createEngine(deps: {
         },
       }
       deps.store.writeMeta(nextMeta)
+
+      learningLog('lossless.engine_done', {
+        leaves: created.length,
+        condensed: condensed.length,
+        pendingMessages,
+        failures: totalFailures,
+        tripped,
+      })
 
       return {
         leavesCreated: created.length,

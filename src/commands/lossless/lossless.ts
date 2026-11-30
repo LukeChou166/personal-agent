@@ -6,6 +6,7 @@
  */
 
 import type { LocalCommandCall } from '../../types/command.js'
+import { learningLog } from '../../utils/learningLog.js'
 import {
   getLosslessConfig,
   getLosslessStats,
@@ -73,6 +74,7 @@ export const call: LocalCommandCall = async args => {
   const tokens = args.trim().split(/\s+/).filter(Boolean)
   const subcommand = tokens[0] ?? 'status'
   const shouldSave = tokens.includes('--save')
+  learningLog('lossless.command', { subcommand, save: shouldSave })
 
   switch (subcommand) {
     case 'status':

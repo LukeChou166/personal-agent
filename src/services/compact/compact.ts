@@ -1,6 +1,7 @@
 import { feature } from 'bun:bundle'
 import type { UUID } from 'crypto'
 import uniqBy from 'lodash-es/uniqBy.js'
+import { learningLog } from '../../utils/learningLog.js'
 import { isLosslessEnabled } from '../lossless/settings.js'
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -424,11 +425,12 @@ export async function compactConversation(
     const { runLosslessCompaction } =
       require('../lossless/runtime.js') as typeof import('../lossless/runtime.js')
     /* eslint-enable @typescript-eslint/no-require-imports */
-    return runLosslessCompaction(
-      messages,
-      context,
-      isAutoCompact ? 'auto' : 'manual',
-    )
+    const trigger = isAutoCompact ? 'auto' : 'manual'
+    learningLog('lossless.compact_takeover', {
+      trigger,
+      messages: messages.length,
+    })
+    return runLosslessCompaction(messages, context, trigger)
   }
 
   try {

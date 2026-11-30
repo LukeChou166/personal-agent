@@ -13,6 +13,7 @@ import {
   type REPLHookContext,
   registerPostSamplingHook,
 } from '../../utils/hooks/postSamplingHooks.js'
+import { learningLog } from '../../utils/learningLog.js'
 import { sanitizePath } from '../../utils/sessionStoragePortable.js'
 import { getLosslessConfig, isLosslessEnabled } from './settings.js'
 import {
@@ -122,11 +123,19 @@ export function createCapture(
   return (messages: Message[]): number => {
     const key = session.sessionId
     if (config.ignoreSessionPatterns.some(p => matchesSessionPattern(p, key))) {
+      learningLog('lossless.capture_skipped', {
+        reason: 'ignored',
+        sessionId: key,
+      })
       return 0
     }
     if (
       config.statelessSessionPatterns.some(p => matchesSessionPattern(p, key))
     ) {
+      learningLog('lossless.capture_skipped', {
+        reason: 'stateless',
+        sessionId: key,
+      })
       return 0
     }
     if (!seen || !meta) init()
@@ -174,7 +183,10 @@ export function registerLosslessCapture(): void {
         capture = createCapture(store, config, { sessionId, projectKey })
         capturers.set(sessionId, capture)
       }
-      capture(context.messages)
+      const added = capture(context.messages)
+      if (added > 0) {
+        learningLog('lossless.capture', { sessionId, added })
+      }
     } catch (error) {
       logForDebugging(`lossless capture failed: ${String(error)}`, {
         level: 'warn',

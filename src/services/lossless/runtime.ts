@@ -7,6 +7,7 @@
 
 import type { ToolUseContext } from '../../Tool.js'
 import type { Message } from '../../types/message.js'
+import { learningLog } from '../../utils/learningLog.js'
 import { tokenCountWithEstimation } from '../../utils/tokens.js'
 import type { CompactionResult } from '../compact/compact.js'
 import { buildLosslessCompaction } from './assembler.js'
@@ -38,9 +39,24 @@ export async function runLosslessCompaction(
     timeoutMs: config.summaryTimeoutMs,
   })
 
+  const startedAt = Date.now()
+  learningLog('lossless.compaction_start', {
+    trigger,
+    messages: messages.length,
+    model,
+  })
+
   let guardState: GuardState | undefined = store.readMeta()?.guard
+  let guardBlockLogged = false
   const summarize: SummarizeFn = async input => {
-    if (!evaluateGuard(guardState, guardConfig).allowed) return null
+    const decision = evaluateGuard(guardState, guardConfig)
+    if (!decision.allowed) {
+      if (!guardBlockLogged) {
+        guardBlockLogged = true
+        learningLog('lossless.guard_blocked', { reason: decision.reason })
+      }
+      return null
+    }
     guardState = recordGuardCall(guardState, guardConfig)
     const summary = await baseSummarize(input)
     if (!summary) guardState = recordGuardFailure(guardState, guardConfig)
@@ -75,11 +91,19 @@ export async function runLosslessCompaction(
   }
 
   const { nodes } = store.readNodes()
-  return buildLosslessCompaction({
+  const result = buildLosslessCompaction({
     messages,
     nodes,
     freshTailCount: config.freshTailCount,
     trigger,
     preCompactTokenCount: tokenCountWithEstimation(messages),
   })
+  learningLog('lossless.compaction_done', {
+    trigger,
+    nodes: nodes.length,
+    summaryMessages: result.summaryMessages.length,
+    keptMessages: result.messagesToKeep?.length ?? 0,
+    ms: Date.now() - startedAt,
+  })
+  return result
 }

@@ -8,6 +8,7 @@ import { getGlobalConfig } from '../../utils/config.js'
 import { getContextWindowForModel } from '../../utils/context.js'
 import { logForDebugging } from '../../utils/debug.js'
 import { isEnvTruthy } from '../../utils/envUtils.js'
+import { learningLog } from '../../utils/learningLog.js'
 import { isLosslessEnabled } from '../lossless/settings.js'
 import { hasExactErrorMessage } from '../../utils/errors.js'
 import type { CacheSafeParams } from '../../utils/forkedAgent.js'
@@ -313,11 +314,17 @@ export async function autoCompactIfNeeded(
       const { runLosslessCompaction } =
         require('../lossless/runtime.js') as typeof import('../lossless/runtime.js')
       /* eslint-enable @typescript-eslint/no-require-imports */
+      const startedAt = Date.now()
       const result = await runLosslessCompaction(
         messages,
         toolUseContext,
         'auto',
       )
+      learningLog('lossless.compact_takeover', {
+        trigger: 'auto',
+        messages: messages.length,
+        ms: Date.now() - startedAt,
+      })
       runPostCompactCleanup(querySource)
       markPostCompaction()
       return {
@@ -327,6 +334,7 @@ export async function autoCompactIfNeeded(
       }
     } catch (error) {
       // 失败时降级到既有压缩路径，不中断对话。
+      learningLog('lossless.compact_fallback', { trigger: 'auto', error })
       logError(error instanceof Error ? error : new Error(String(error)))
     }
   }
